@@ -1,0 +1,64 @@
+name: Test, publish and check sources
+# Publishes the site in the raasta/ folder to GitHub Pages on every upload,
+# tests every page on every upload, and checks every cited source each Monday.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'   # Mondays 08:17 Pakistan time
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: raasta
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  site-test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the test browser
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Test every page
+        run: python raasta/scripts/site-test.py
+
+  source-check:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every source link
+        id: run
+        working-directory: raasta
+        run: node scripts/check-sources.mjs
+        continue-on-error: true
+      - name: Open an issue if any source is broken
+        if: steps.run.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo ${{ github.repository }} --title "Broken sources found $(date +%F)" --body-file raasta/source-report.md

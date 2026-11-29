@@ -1,0 +1,40 @@
+# Mistakes log
+
+| Date | What the agent got wrong | How it was caught | Fix / rule added |
+| --- | --- | --- | --- |
+| 2026-11-28 | Book-opening animation showed the cover label mirrored once the cover swung open | Screenshot of the animation mid-way | Label and tape set to backface-visibility:hidden; rule added to CLAUDE.md |
+| 2026-11-28 | Quiz checkbox tick was drawn too large and spilled out of its box over the option text | Screenshot of the quiz page with two options picked | Tick resized to sit inside the box |
+| 2026-11-28 | Washi tape on cards overlapped the section heading above it | Phone-size screenshot | Added space above taped cards |
+| 2026-11-28 | Urdu lines floated right-aligned under left-aligned English headings | Desktop screenshot | Urdu subtitle lines aligned with the heading |
+| 2026-11-28 | First style guide used too many colours (three highlighters, three sticky colours, three tape patterns, coloured tabs) and simple doodles; looked cluttered | User review | Palette cut to paper, ink, one highlighter, red for warnings only; one sticky, one tape style; doodles redrawn as two-tone animated illustrations. Rule added to CLAUDE.md |
+| 2026-11-28 | Polaroid frame stretched to the full grid column, and a "Not yet verified" label overflowed its card | Screenshots of the career page and style guide | Polaroids no longer stretch; fact rows wrap |
+| 2026-11-28 | Background doodle tile was URL-encoded with mixed quotes, which silently broke the whole page background (no paper, no lines) | Screenshot after the change | Re-encoded the SVG with %22 quotes; always screenshot after changing background layers |
+| 2026-11-28 | Agent drew a piggy bank and a pink-heavy palette for a Pakistani, gender-neutral audience | User feedback | Gullak instead of piggy bank; sage/blue/kraft palette; stars instead of hearts; audience rule added to CLAUDE.md |
+| 2026-11-28 | Wrapping heading letters in spans made the ribbon style (h2 span) apply to every letter, exploding the headings | Screenshot | Ribbon rules now target only the direct child (h2>span) |
+
+## Pre-deployment review (2026-11-28)
+- Seven leftover sources from the removed Job market page (unemployment, poverty) were still in data/market.js. Removed.
+- The catalogue note said every ↗ note was "official data" and to "hover" for the source. Some are market research or US data, and phones can't hover. Reworded.
+- The quiz ignored the "about 4 years" and "5+ years" answers. They now count a little.
+- Every page had the same browser-tab title, and keyboard and screen-reader users weren't moved to the new page after a click. Fixed: the title changes and focus moves to the page heading.
+- No page description, share preview or favicon for when the link is shared on WhatsApp. Added.
+- The intro could only be skipped with the mouse. The Skip button now has focus and Escape also skips.
+
+## Accuracy cross-check (2026-11-29)
+Every figure was re-checked against its live source. Corrected:
+- US job projections were out of date: BLS now gives 2025-35 figures (actuaries +9%, logisticians +18%), not the 2024-34 figures (+22%, +17%) we showed.
+- Pharma exports: the source says "highest in Pakistan's history", not "fastest growth in two decades".
+- Pilots: Boeing's "more than triple" was about all aviation staff in South and Southeast Asia, not pilots. Now shows 45,000 pilots needed in South Asia.
+- Project managers: "Top 15" was not in the source; reworded to what WEF says.
+- Farm jobs: removed an unsourced "driven by the green transition".
+- Oral health: now uses WHO's exact "45%" and "three in four".
+- Freelancer earnings: moved to a source that loads, and added the 50% rise it reports.
+- DigiSkills: the "Batch-05 opened 2 November" date could not be confirmed on the official site; replaced with general advice. NAVTTC's Takamol programme is closed; removed.
+- Google certificates: partner names were not in the source; removed.
+- Career guides: Air University fees are from the Kamra campus sheet (label fixed); removed an unsourced claim that IBA runs its own test; removed unsourced pay caveats (e.g. "your own clinic can earn more"); fee years that the source does not state now say "not stated".
+
+## Pre-deployment test (2026-11-29)
+- Served the site over http under /raasta/ exactly as GitHub Pages will. All pages, 3 screen widths, quiz,
+  filters, deep links, back/forward, reduced motion, no JavaScript and blocked fonts: 0 errors, 0 failed requests.
+- The test itself first raised two false alarms (it checked the intro before its fade-out finished, and counted the
+  font requests it had blocked on purpose as errors). Fixed the test, not the site.

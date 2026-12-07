@@ -3,10 +3,9 @@
 Object.assign(window.RAASTA.sources, {
   it_trib:   { title: 'Express Tribune: IT exports hit record $4.6b in FY26 (State Bank of Pakistan data)', url: 'https://tribune.com.pk/story/2618902/it-exports-hit-record-46b-1', checked_on: '2026-11-28' },
   it_br:     { title: 'Business Recorder: IT exports reach $3.8bn in FY25, up from $3.2bn (State Bank of Pakistan data)', url: 'https://www.brecorder.com/news/40373350', checked_on: '2026-11-28' },
-  it_dt:     { title: 'Daily Times: IT exports hit record $4.6bn; freelancers earn over $1bn (SBP)', url: 'https://dailytimes.com.pk/?p=1524433', checked_on: '2026-11-28' },
   beoe_2025: { title: 'Daily Pakistan: 762,499 Pakistanis went abroad for jobs in 2025 (Bureau of Emigration data)', url: 'https://en.dailypakistan.com.pk/09-Jan-2026/how-many-pakistanis-went-abroad-for-employment-in-2025', checked_on: '2026-11-28' },
-  digi_faq:  { title: 'DigiSkills.pk: FAQs (government programme by MoITT, Ignite and Virtual University)', url: 'https://digiskills.pk/faqs.aspx', checked_on: '2026-11-28' },
-  digi_home: { title: 'DigiSkills.pk: free online courses with e-certificates', url: 'https://www.digiskills.pk/default.aspx', checked_on: '2026-11-28' },
+  digi_faq:  { title: 'DigiSkills.pk: FAQs (government programme by MoITT, Ignite and Virtual University)', url: 'https://digiskills.pk/faqs.aspx', checked_on: '2026-12-07' },
+  digi_home: { title: 'DigiSkills.pk: free online courses with e-certificates', url: 'https://www.digiskills.pk/default.aspx', checked_on: '2026-12-07' },
   navttc_p:  { title: 'NAVTTC: Training programmes (PM Youth Skills Development, Skills of Tomorrow, Takamol)', url: 'https://navttc.gov.pk/programs/', checked_on: '2026-11-28' },
   navttc_y:  { title: 'NAVTTC: For students and youth', url: 'https://navttc.gov.pk/?p=98', checked_on: '2026-11-28' },
   gcc_2026:  { title: 'ProPakistani: Google brings 350,000 Career Certificates to Pakistan', url: 'https://propakistani.pk/2026/07/16/google-brings-350000-career-certificates-to-pakistan-to-promote-digital-skills/', checked_on: '2026-11-28' },

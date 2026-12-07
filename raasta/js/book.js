@@ -345,3 +345,42 @@ document.querySelectorAll('[data-carousel]').forEach(box => {
   restart();
 });
 
+/* home hero: a curved strip of career cards that drifts past, pauses on hover or focus */
+document.querySelectorAll('[data-reel]').forEach(reel => {
+  const track = reel.querySelector('[data-reel-track]');
+  const list = ((window.RAASTA || {}).catalogue || []).filter(c => c.art);
+  if (!list.length) { reel.hidden = true; return; }
+  const colours = ['#f7c5cf', '#c4e6cd', '#bfdcf4', '#fbe3a0', '#dcd3f2', '#efc29f'];
+  const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
+  const card = (c, i, copy) => `<a class="reel-card" href="#career-${esc(c.slug)}" style="--c:${colours[i % colours.length]}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>` +
+    `<span class="win"><svg class="art" data-a="${esc(c.art)}" viewBox="0 0 100 100" aria-hidden="true"></svg></span><b>${esc(c.name.split(' (')[0])}</b></a>`;
+  // two copies so the strip can loop without a gap
+  track.innerHTML = list.map((c, i) => card(c, i, false)).join('') + list.map((c, i) => card(c, i, true)).join('');
+  if (window.RaastaDecorate) RaastaDecorate(reel);
+  const cards = [...track.children];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 168, gap = 22, loop = 1, offset = 0, last = 0, held = false;
+  const measure = () => { w = cards[0].offsetWidth || w; gap = w < 150 ? 16 : 22; loop = list.length * (w + gap); };
+  const place = () => {
+    const half = reel.clientWidth / 2;
+    cards.forEach((c, k) => {
+      let x = k * (w + gap) + offset;
+      x = ((x % (loop * 2)) + loop * 2) % (loop * 2) - (w + gap);   // wrap around
+      const d = Math.max(-1.4, Math.min(1.4, (x + w / 2 - half) / half));   // -1 left edge, 1 right edge
+      c.style.transform = `translate3d(${x}px,0,0) rotateY(${(-d * 32).toFixed(2)}deg) scale(${(1 + Math.abs(d) * 0.16).toFixed(3)})`;
+      c.style.zIndex = Math.round(Math.abs(d) * 10);
+    });
+  };
+  const frame = t => {
+    const dt = last ? Math.min(t - last, 60) : 0; last = t;
+    if (!held && !still && reel.offsetParent) { offset -= dt * 0.035; if (offset < -loop) offset += loop; place(); }
+    requestAnimationFrame(frame);
+  };
+  reel.addEventListener('mouseenter', () => held = true);
+  reel.addEventListener('mouseleave', () => held = false);
+  reel.addEventListener('focusin', e => { held = true; const k = cards.indexOf(e.target.closest('.reel-card')); if (k > -1) { offset = reel.clientWidth / 2 - w / 2 - k * (w + gap); place(); } });
+  reel.addEventListener('focusout', () => held = false);
+  addEventListener('resize', () => { measure(); place(); });
+  addEventListener('hashchange', () => setTimeout(() => { measure(); place(); }, 50));
+  measure(); place(); requestAnimationFrame(frame);
+});

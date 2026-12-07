@@ -296,3 +296,52 @@
   addEventListener('hashchange', () => show(location.hash.slice(1), true));
   show(location.hash.slice(1), false);
 }
+
+/* offers carousel: auto-rotates, pauses on hover, focus or the pause button */
+document.querySelectorAll('[data-carousel]').forEach(box => {
+  const track = box.querySelector('[data-track]'), cards = [...track.children], dots = box.querySelector('[data-dots]');
+  const pauseBtn = box.querySelector('[data-pause]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = null, userPaused = still, hover = false;
+  cards.forEach((c, n) => {
+    c.setAttribute('aria-roledescription', 'slide');
+    c.setAttribute('aria-label', (n + 1) + ' of ' + cards.length);
+    const d = document.createElement('button');
+    d.type = 'button'; d.setAttribute('aria-label', 'Show ' + c.querySelector('b').textContent);
+    d.addEventListener('click', () => go(n, true));
+    dots.appendChild(d);
+  });
+  const mark = n => {
+    i = n;
+    cards.forEach((c, k) => c.classList.toggle('is-on', k === n));
+    [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === n ? 'true' : 'false'));
+  };
+  const go = (n, user) => {
+    n = (n + cards.length) % cards.length;
+    const c = cards[n];
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    mark(n);
+    if (user) restart();
+  };
+  const tick = () => { if (!userPaused && !hover && !box.hidden && box.offsetParent) go(i + 1); };
+  const restart = () => { clearInterval(timer); timer = setInterval(tick, 3500); };
+  box.querySelector('[data-prev]').addEventListener('click', () => go(i - 1, true));
+  box.querySelector('[data-next]').addEventListener('click', () => go(i + 1, true));
+  const setPause = p => { userPaused = p; pauseBtn.textContent = p ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
+  pauseBtn.addEventListener('click', () => setPause(!userPaused));
+  box.addEventListener('mouseenter', () => hover = true);
+  box.addEventListener('mouseleave', () => hover = false);
+  box.addEventListener('focusin', () => hover = true);
+  box.addEventListener('focusout', () => hover = false);
+  let t;
+  track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+    if (best !== i) mark(best);
+  }, 120); }, { passive: true });
+  setPause(userPaused);
+  mark(0);
+  restart();
+});
+

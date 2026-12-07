@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const files = ['data/careers.js', 'data/catalogue.js', 'data/market.js', 'data/growth.js'];
+const files = ['data/careers.js', 'data/catalogue.js', 'data/market.js', 'data/growth.js', 'data/guides.js'];
 const ctx = { window: {} };
 vm.createContext(ctx);
 for (const f of files) vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
@@ -17,7 +17,7 @@ const check = async ([id, s]) => {
       if (r.ok) return { id, ok: true, status: r.status };
       if (method === 'GET') return { id, ok: false, status: r.status, url: s.url, title: s.title };
     } catch (e) {
-      if (method === 'GET') return { id, ok: false, status: e.name, url: s.url, title: s.title };
+      if (method === 'GET') return { id, ok: false, status: e.cause?.code || e.name, net: true, url: s.url, title: s.title };
     }
   }
 };
@@ -25,8 +25,9 @@ const check = async ([id, s]) => {
 const results = [];
 for (let i = 0; i < sources.length; i += 6) results.push(...await Promise.all(sources.slice(i, i + 6).map(check)));
 const bad = results.filter(r => !r.ok);
-// Many news sites block bots (403/429); flag them as "check by hand", not as broken.
-const blocked = bad.filter(r => [401, 403, 429].includes(r.status));
+// Many sites block bots (401/403/429), and some Pakistani sites refuse connections from the
+// overseas server this runs on. Flag those as "check by hand"; only real dead pages count as broken.
+const blocked = bad.filter(r => r.net || [401, 403, 429].includes(r.status));
 const broken = bad.filter(r => !blocked.includes(r));
 
 let report = `# Raasta source check, ${new Date().toISOString().slice(0, 10)}\n\n`;

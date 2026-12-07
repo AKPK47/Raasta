@@ -359,28 +359,45 @@ document.querySelectorAll('[data-reel]').forEach(reel => {
   if (window.RaastaDecorate) RaastaDecorate(reel);
   const cards = [...track.children];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 168, gap = 22, loop = 1, offset = 0, last = 0, held = false;
-  const measure = () => { w = cards[0].offsetWidth || w; gap = w < 150 ? 16 : 22; loop = list.length * (w + gap); };
+  let w = 168, gap = 22, loop = 1, offset = 0, last = 0, held = false, onScreen = false, raf = 0, width = 0;
+  const shown = cards.map(() => null), layer = cards.map(() => -1);
+  const measure = () => { w = cards[0].offsetWidth || w; gap = w < 150 ? 16 : 22; loop = list.length * (w + gap); width = reel.clientWidth; };
+  // Only the few cards inside the strip are drawn; the rest are switched off until they come round.
   const place = () => {
-    const half = reel.clientWidth / 2;
+    const half = width / 2;
     cards.forEach((c, k) => {
       let x = k * (w + gap) + offset;
       x = ((x % (loop * 2)) + loop * 2) % (loop * 2) - (w + gap);   // wrap around
+      const vis = x > -w * 1.4 && x < width + w * 0.4;
+      if (vis !== shown[k]) { c.style.display = vis ? '' : 'none'; shown[k] = vis; }
+      if (!vis) return;
       const d = Math.max(-1.4, Math.min(1.4, (x + w / 2 - half) / half));   // -1 left edge, 1 right edge
-      c.style.transform = `translate3d(${x}px,0,0) rotateY(${(-d * 32).toFixed(2)}deg) scale(${(1 + Math.abs(d) * 0.16).toFixed(3)})`;
-      c.style.zIndex = Math.round(Math.abs(d) * 10);
+      c.style.transform = `translate3d(${x.toFixed(1)}px,0,0) rotateY(${(-d * 32).toFixed(1)}deg) scale(${(1 + Math.abs(d) * 0.16).toFixed(3)})`;
+      const z = Math.round(Math.abs(d) * 10);
+      if (z !== layer[k]) { c.style.zIndex = z; layer[k] = z; }
     });
   };
   const frame = t => {
+    raf = 0;
     const dt = last ? Math.min(t - last, 60) : 0; last = t;
-    if (!held && !still && reel.offsetParent) { offset -= dt * 0.035; if (offset < -loop) offset += loop; place(); }
-    requestAnimationFrame(frame);
+    if (!held) { offset -= dt * 0.035; if (offset < -loop) offset += loop; place(); }
+    if (onScreen && !still) raf = requestAnimationFrame(frame);
   };
+  const run = () => { if (!raf && onScreen && !still) { last = 0; raf = requestAnimationFrame(frame); } };
+  // Animate only while the strip is actually visible on screen.
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) { measure(); place(); run(); } }).observe(reel);
   reel.addEventListener('mouseenter', () => held = true);
   reel.addEventListener('mouseleave', () => held = false);
-  reel.addEventListener('focusin', e => { held = true; const k = cards.indexOf(e.target.closest('.reel-card')); if (k > -1) { offset = reel.clientWidth / 2 - w / 2 - (k - 1) * (w + gap); place(); } });
+  reel.addEventListener('focusin', e => { held = true; const k = cards.indexOf(e.target.closest('.reel-card')); if (k > -1) { offset = width / 2 - w / 2 - (k - 1) * (w + gap); place(); } });
   reel.addEventListener('focusout', () => held = false);
   addEventListener('resize', () => { measure(); place(); });
-  addEventListener('hashchange', () => setTimeout(() => { measure(); place(); }, 50));
-  measure(); place(); requestAnimationFrame(frame);
+  measure(); place();
 });
+
+/* Pause animated icons while they are off screen, so only what you can see is being drawn. */
+{
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('zz', !e.isIntersecting)), { rootMargin: '100px' });
+  const watch = () => document.querySelectorAll('svg.art:not([data-io])').forEach(s => { s.dataset.io = 1; io.observe(s); });
+  watch();
+  new MutationObserver(watch).observe(document.getElementById('page') || document.body, { childList: true, subtree: true });
+}

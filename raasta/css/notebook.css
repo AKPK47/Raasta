@@ -683,3 +683,4 @@ h1[tabindex="-1"]:focus{outline:none}
   .hero .guide{position:relative;margin-top:14px}
   .hero .helpme{left:50%;right:auto;translate:-50% 0}.hero .helpme::before{left:calc(50% - 7px);right:auto}
 }
+@media(max-width:420px){.hero-badge{font-size:12.5px;padding:2px 12px}.cta{font-size:15px;padding:10px 20px}}

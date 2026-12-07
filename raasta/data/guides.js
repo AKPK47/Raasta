@@ -6,7 +6,7 @@ Object.assign(window.RAASTA.sources, {
   /* pay */
   pl_soft:   { title: 'Paylab Pakistan: Software Engineer salary', url: 'https://www.paylab.com/pk/salaryinfo/information-technology/software-engineer?lang=en', checked_on: '2026-11-29' },
   pl_pharm:  { title: 'Paylab Pakistan: Pharmacist salary', url: 'https://www.paylab.com/pk/salaryinfo/medicine-social-care/pharmacist?lang=en', checked_on: '2026-11-29' },
-  wi_nurse:  { title: 'WageIndicator Pakistan: Nursing professionals pay (2025)', url: 'https://acc.wageindicator.org/en-pk/work-in-pakistan/jobs-and-pay/nursing-professionals', checked_on: '2026-11-29' },
+  wi_nurse:  { title: 'WageIndicator Pakistan: Nursing professionals pay (2025)', url: 'https://wageindicator.org/en-pk/work-in-pakistan/jobs-and-pay/nursing-professionals/', checked_on: '2026-12-07' },
   pl_audit:  { title: 'Paylab Pakistan: Internal Auditor salary', url: 'https://www.paylab.com/pk/salaryinfo/banking/internal-auditor', checked_on: '2026-11-29' },
   pl_act:    { title: 'Paylab Pakistan: Insurance salaries (Actuary)', url: 'https://paylab.com/pk/salarios/seguros', checked_on: '2026-11-29' },
   pl_ds:     { title: 'Paylab Pakistan: Data scientist salary', url: 'https://www.paylab.com/pk/salaryinfo/information-technology/data-scientist', checked_on: '2026-11-29' },
@@ -37,7 +37,7 @@ Object.assign(window.RAASTA.sources, {
   lums_fee:  { title: 'Ilmkidunya: LUMS undergraduate fee 2026-27 (per credit hour)', url: 'https://www.ilmkidunya.com/undergraduate/fee-structure', checked_on: '2026-11-29' },
   lums_old:  { title: 'LUMS: Course audit fee FY 2025-26 (per credit hour rate)', url: 'https://admission.lums.edu.pk/programmes/auditing', checked_on: '2026-11-29' },
   au_fee:    { title: 'Air University: Fee structure, Fall 2026 intake', url: 'https://aack.au.edu.pk/Pages/Admission/doc/Fee%20Fall-2026%20Intake.pdf', checked_on: '2026-11-29' },
-  uet_fee:   { title: 'UET Lahore: Undergraduate fee structure (entry session 2023)', url: 'https://uet.edu.pk/admission/undergraduate/fee-structure', checked_on: '2026-11-29' },
+  uet_fee:   { title: 'Maqsad: UET Lahore fee structure 2026 (from UET\'s official Fall 2026 fee breakup)', url: 'https://blog.maqsad.io/blog/uet-fee-structure', checked_on: '2026-12-07' },
   uet_prog:  { title: 'Ilmkidunya: UET Lahore programmes (incl. BSc Petroleum & Gas Engineering)', url: 'https://www.ilmkidunya.com/colleges/university-of-engineering-and-technology-uet-lahore-fee-structure.aspx', checked_on: '2026-11-29' },
   pucp:      { title: 'Punjab University College of Pharmacy: Pharm-D admission notice 2026-2031', url: 'https://pucp.edu.pk/AdmissionAdd/PharmDAdmissions.htm', checked_on: '2026-11-29' },
   uaf_pharm: { title: 'Ilmkidunya: UAF fee structure (Pharm-D)', url: 'https://www.ilmkidunya.com/colleges/university-of-agriculture-faisalabad-fee-structure.aspx', checked_on: '2026-11-29' },
@@ -55,13 +55,13 @@ Object.assign(window.RAASTA.sources, {
   /* entry tests */
   net:       { title: 'Ilmkidunya: NUST NET merit criteria (75% NET, 15% FSc, 10% Matric)', url: 'https://www.ilmkidunya.com/nust-net-entry-test/merit-criteria', checked_on: '2026-11-29' },
   net27:     { title: 'Result.pk: NUST undergraduate admissions Fall 2027, NET Series-1', url: 'https://www.result.pk/educom/nust-undergraduate-admissions-fall-2027-net-series-1-63185.htm', checked_on: '2026-11-29' },
-  ecat:      { title: 'UET admission guide 2026: ECAT dates and 30% weightage', url: 'https://pmdc.org.pk/?p=7290', checked_on: '2026-11-29' },
+  ecat:      { title: 'UET Lahore: About ECAT (official ECAT portal)', url: 'https://ecat.uet.edu.pk/General/Ecat', checked_on: '2026-12-07' },
   mdcat:     { title: 'Ilmkidunya: MDCAT 2026 guide (date, format, passing marks)', url: 'https://www.ilmkidunya.com/Mcat', checked_on: '2026-11-29' },
   lat:       { title: 'TechJuice: HEC opens Law Admission Test registration (100 marks, pass 50)', url: 'https://www.techjuice.pk/?p=256847', checked_on: '2026-11-29' },
   css_mpt:   { title: 'FPSC: MCQ-based Preliminary Test (MPT) for CSS 2027', url: 'https://www.fpsc.gov.pk/uploads/content/1785753970885_MPT_CE-2027.pdf', checked_on: '2026-11-29' },
   lums_test: { title: 'LUMS: Admission dates (LCAT / SAT)', url: 'https://admission.lums.edu.pk/programmes/transfer', checked_on: '2026-11-29' },
-  uaf_test:  { title: 'UAF admission guide 2026: entry test', url: 'https://pmdc.org.pk/?p=7825', checked_on: '2026-11-29' },
-  aku_test:  { title: 'AKU admission guide 2026: own test and interview for nursing', url: 'https://pmdc.org.pk/?p=31162', checked_on: '2026-11-29' },
+  uaf_test:  { title: 'UAF News: registration opens for third undergraduate entrance test, session 2026-27', url: 'https://web.uaf.edu.pk/News/NewsDetail/2166', checked_on: '2026-12-07' },
+  aku_test:  { title: 'Aga Khan University: BScN admission information 2026-27 (test and interview)', url: 'https://www.aku.edu/admissions/Documents/admission-information-SONAM.pdf', checked_on: '2026-12-07' },
   aku_age:   { title: 'Aga Khan University: BScN programme (age limits per PNMC)', url: 'https://aku.edu:443/admissions/bscn/Pages/home.aspx', checked_on: '2026-11-29' }
 });
 
@@ -79,7 +79,7 @@ window.RAASTA.FEE_RISE = { low: 0.05, high: 0.10, to: 2027, src: ['pmdc_cap', 'l
     itu: { name: 'Information Technology University (ITU)', city: 'Lahore', type: 'Public', fee: { amt: 11960, unit: 'a credit hour', year: '2026-27' }, src: ['itu_fee'], flag: 'First semester (15 credit hours) is Rs 228,400 including one-time charges.' },
     iba: { name: 'IBA Karachi', city: 'Karachi', type: 'Public', fee: { amt: 31500, unit: 'a credit hour', year: '2026-27' }, src: ['iba_fee'] },
     lums: { name: 'LUMS', city: 'Lahore', type: 'Private', fee: { amt: 45800, unit: 'a credit hour', year: '2026-27' }, src: ['lums_fee'], flag: 'First year is about Rs 1.87-2.18 million depending on programme, before hostel.' },
-    uet: { name: 'UET Lahore', city: 'Lahore', type: 'Public', fee: { amt: 50577, unit: 'a semester (subsidised seat)', year: '2023-24' }, src: ['uet_fee'], flag: 'Official table is for students who entered in 2023; newer fees were not published on the page.' }
+    uet: { name: 'UET Lahore', city: 'Lahore', type: 'Public', fee: { amt: 68067, unit: 'a semester (open-merit seat, from 2nd semester)', year: '2026-27' }, src: ['uet_fee'], flag: 'First semester is Rs 107,871 with admission charges; about Rs 674,000 for all 4 years. Self-finance seats cost more.' }
   };
   const ituBiz = { name: 'ITU (BBA)', city: 'Lahore', type: 'Public', fee: { amt: 5500, unit: 'a credit hour', year: '2026-27' }, src: ['itu_fee'], flag: 'First semester (18 credit hours) is Rs 149,000 including one-time charges.' };
   const fastBiz = { ...U.fast, name: 'FAST-NUCES (BBA / business)' };
@@ -87,7 +87,7 @@ window.RAASTA.FEE_RISE = { low: 0.05, high: 0.10, to: 2027, src: ['pmdc_cap', 'l
     net: { text: 'NUST: the NET test counts for 75% of merit (FSc 15%, Matric 10%). NET for Fall 2027 starts 17 November 2026 and runs in four series; your best score counts.', src: ['net', 'net27'] },
     fast: { text: 'FAST-NUCES: its own NU admission test.', src: ['fast_fee'] },
     lums: { text: 'LUMS: LCAT (its own test) or SAT/ACT.', src: ['lums_test'] },
-    ecat: { text: 'UET Lahore: ECAT, a computer-based test held in July, counts for 30% of merit.', src: ['ecat'] },
+    ecat: { text: 'UET Lahore: ECAT is compulsory for engineering admission in Punjab. You can take it more than once and your best score counts.', src: ['ecat'] },
     mdcat: { text: 'MDCAT (national, by PMDC): 180 MCQs, no negative marking. 2026 pass marks were 55% for MBBS and 50% for BDS.', src: ['mdcat'] }
   };
   const IT_PAY = [pay('Software engineers (middle 80% of survey)', 'PKR 71,723 to 452,651 a month (gross)', ['pl_soft'], 'a very wide range')];
@@ -156,7 +156,7 @@ window.RAASTA.FEE_RISE = { low: 0.05, high: 0.10, to: 2027, src: ['pmdc_cap', 'l
     'agri-food': { degree: 'B.Sc (Hons) Agriculture', years: '4', stream: 'FSc Pre-Medical or Pre-Agriculture',
       pay: [pay('Agricultural engineers and agronomists (middle 80% of survey)', 'PKR 40,239 to 93,784 a month (gross)', ['pl_agri'], '')],
       unis: [{ name: 'University of Agriculture Faisalabad', city: 'Faisalabad', type: 'Public', fee: { amt: 54000, unit: 'first semester', year: '2026-27' }, src: ['uaf_fee'], flag: 'Up from Rs 35,000 in 2025-26.' }],
-      entry: [{ text: 'UAF: its own written entry test (Biology/Maths, Physics, Chemistry) in July.', src: ['uaf_test'] }] },
+      entry: [{ text: 'UAF: its own entrance test. For 2026-27 it held three rounds, the last on 30 August, so you get more than one chance.', src: ['uaf_test'] }] },
     'cloud-devops': { degree: 'BS Computer Science (plus cloud certificates)', years: '4', stream: 'FSc Pre-Engineering or ICS',
       pay: [pay('DevOps engineers (middle 80% of survey)', 'PKR 69,545 to 231,285 a month (gross)', ['pl_devops'], '')],
       unis: CS_UNIS, entry: CS_ENTRY },

@@ -62,3 +62,19 @@ Every figure was re-checked against its live source. Corrected:
 - Uploading these fixes: GitHub's web editor saved `growth.js` with the old copy still underneath, and seven other saves
   silently didn't happen, because keyboard shortcuts weren't reaching the (minimised) browser window. Caught by comparing
   every file's fingerprint with the tested copy; re-uploaded as finished files and verified each one.
+- Full link check (all 104 sources): 92 fine, 1 broken, 11 that the automated checker couldn't open. Opened all 12 by hand:
+  - UET Lahore removed its fee page. The old figure was also mislabelled: "Rs 50,577 a semester" was really the second
+    instalment of the first semester in the 2023 table. Now shows UET's official Fall 2026 breakup (via Maqsad):
+    Rs 68,067 a semester, Rs 107,871 for the first, about Rs 674,000 for 4 years.
+  - Nursing pay linked to WageIndicator's internal test server, which asks for a login. Switched to the public page
+    (same figures).
+  - Three entry-test facts came from pmdc.org.pk, which doesn't say who runs it, isn't the medical council's site and
+    doesn't load from Pakistan. Replaced with UET's ECAT portal, UAF's own news page and AKU's 2026-27 admissions document.
+    ECAT's "held in July, 30% of merit" couldn't be confirmed officially (2026 had two rounds; weightings online disagree),
+    so it now says only what UET states: compulsory, more than one attempt allowed, best score counts.
+  - Punjab University College of Pharmacy's own site has an expired security certificate, so visitors see a warning.
+    The figures are right and it's the official notice; the university needs to renew the certificate.
+  - Working, but blocking automated checks: Foundation University, Boeing, Punjab Honhaar, DigiSkills, FPSC, Parhlai.
+- Lag on the home page: the new card strip redrew all 54 cards and their animated icons every frame, even off screen.
+  Measured 13-16 frames a second on a slowed-down CPU. Now only on-screen cards are drawn, the strip stops when not visible,
+  and icons anywhere on the site pause when scrolled away: 57-60 frames a second.

@@ -1,7 +1,6 @@
 # Project brief: "Raasta" (working name)
 
-I'm building a website for my NUST Business School capstone ("Build anything with
-Claude Code"). Start in plan mode: research, then show me a written plan before
+I'm building a website for a class project. Start in plan mode: research, then show me a written plan before
 changing any files.
 
 ## Goal

@@ -4,7 +4,7 @@
 Raasta (راستہ): a free, mobile-first site that helps students finishing FSc, ICS,
 ICom or A Levels in Pakistan find realistic, well-paid careers beyond doctor and
 engineer, match themselves to them, and find affordable ways to get there.
-Full brief: BRIEF.md. NUST Business School "Build anything with Claude Code" capstone.
+Full brief: BRIEF.md. Class project.
 
 ## Rules: facts
 - Never invent a salary, fee, deadline or scholarship. Every number lives in

@@ -38,3 +38,27 @@ Every figure was re-checked against its live source. Corrected:
   filters, deep links, back/forward, reduced motion, no JavaScript and blocked fonts: 0 errors, 0 failed requests.
 - The test itself first raised two false alarms (it checked the intro before its fade-out finished, and counted the
   font requests it had blocked on purpose as errors). Fixed the test, not the site.
+
+## Deployment (2026-11-29)
+- First upload put the site inside a `raasta/` folder and skipped the hidden `.github` folder, so GitHub Pages showed a 404.
+  Fixed by publishing through a workflow at the repo root that serves the `raasta/` folder.
+- While removing the school credit line in GitHub's web editor, a paste went into the middle of `index.html` and duplicated
+  181 lines (the "select all" command didn't reach the editor). Caught by checking the committed file; restored in the next commit.
+
+## Final verification (2026-12-07)
+- I reported the weekly source check as "passing" because its runs were green. In fact it had opened two issues listing
+  broken links; the job is set not to fail. Lesson: read the issues, not just the tick.
+- The checker only loaded 4 of the 5 data files, so the 57 sources behind career guides (pay, fees, entry tests) were never
+  checked. Added `data/guides.js`.
+- It also counted sites that refuse connections from its overseas server as "broken". Opened each by hand from Pakistan:
+  Punjab Honhaar and both DigiSkills pages work fine. They are now listed as "check by hand", not broken.
+- Genuinely broken and fixed: Hajvery University and DUHS moved their DPT pages (new official pages confirm the same
+  60% / Pre-Medical / Sindh domicile facts); the legal-market report moved and was updated, so the Law growth chart now
+  shows its newer figures (US$1.15 trillion in 2025 to 1.95 trillion by 2035).
+- Foundation University's page shows a "verify you're human" check to automated tools; real visitors pass it. Left as is.
+- New home-page card strip: moving to a card with the keyboard parked it one card left of centre (off-by-one). Fixed.
+- On phones the "need help?" panel slid in sideways because its opening animation and its centring both used the same
+  CSS property. Centred it with a margin instead.
+- Uploading these fixes: GitHub's web editor saved `growth.js` with the old copy still underneath, and seven other saves
+  silently didn't happen, because keyboard shortcuts weren't reaching the (minimised) browser window. Caught by comparing
+  every file's fingerprint with the tested copy; re-uploaded as finished files and verified each one.

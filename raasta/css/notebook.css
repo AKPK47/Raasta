@@ -446,6 +446,24 @@ a.help-opt:hover,a.help-opt:focus-visible{background:var(--sage-soft);translate:
 .offer span:not(.tape):not(.cthumb){font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
 .cthumb{display:grid;place-items:center;width:64px;height:64px;border:1.6px solid var(--ink);background:#fff8f4;flex:none}
 .cthumb .art{width:58px;height:58px}
+/* offers carousel */
+.carousel{position:relative;margin:0 -8px}
+.carousel .offers{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px calc((100% - min(300px,80%)) / 2) 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.carousel .offers::-webkit-scrollbar{display:none}
+.carousel .offer{flex:0 0 min(300px,80%);scroll-snap-align:center;justify-items:center;text-align:center;padding:28px 22px 24px;
+  transition:translate .2s,border-color .2s,scale .45s,opacity .45s;scale:.9;opacity:.7}
+.carousel .offer.is-on{scale:1;opacity:1;border-color:var(--sage-deep);border-style:solid}
+.carousel .offer .cthumb{width:124px;height:124px;border-radius:14px;margin-bottom:6px}
+.carousel .offer .cthumb .art{width:112px;height:112px}
+.carousel .offer b{font-size:27px}
+.car-ctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:4px}
+.car-btn{width:40px;height:40px;border-radius:50%;border:1.6px solid var(--ink);background:var(--paper);color:var(--ink);font:700 20px/1 var(--hand,inherit);cursor:pointer;display:grid;place-items:center;transition:background .2s,translate .2s}
+.car-btn:hover,.car-btn:focus-visible{background:var(--sun);translate:0 -2px;outline:none}
+.car-btn.car-pause{font-size:12px;letter-spacing:-2px}
+.car-dots{display:flex;gap:8px}
+.car-dots button{width:11px;height:11px;padding:0;border-radius:50%;border:1.6px solid var(--ink);background:transparent;cursor:pointer;transition:background .2s,width .3s}
+.car-dots button[aria-current="true"]{background:var(--sage-deep,var(--ink));width:26px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.carousel .offers{scroll-behavior:auto}.carousel .offer{transition:none}}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:640px}
 .steps li{counter-increment:s;display:flex;gap:14px;align-items:baseline;line-height:1.6}
 .steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);border:1.6px solid var(--ink);font:20px/1 var(--hand);color:#1f1b1b}

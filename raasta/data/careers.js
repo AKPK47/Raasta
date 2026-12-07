@@ -6,11 +6,11 @@ window.RAASTA = {
     pu:       { title: 'University of the Punjab: Doctor of Physical Therapy (5 years)', url: 'https://pu.edu.pk/program/show/900750', checked_on: '2026-11-28' },
     riphah:   { title: 'Riphah International University: DPT programme page', url: 'https://riphah.edu.pk/?p=12585', checked_on: '2026-11-28' },
     usp:      { title: 'University of Southern Punjab: DPT eligibility', url: 'https://usp.edu.pk/doctor-of-physical-therapy-dpt/', checked_on: '2026-11-28' },
-    hup:      { title: 'Hajvery University: DPT entry requirements (FSc or A Levels)', url: 'https://hup.edu.pk/?p=10154', checked_on: '2026-11-28' },
+    hup:      { title: 'Hajvery University: DPT entry requirements (FSc or A Levels)', url: 'https://hup.edu.pk/academics/faculty-of-allied-health-science/dpt-doctor-of-physical-therapy/', checked_on: '2026-12-07' },
     umt:      { title: 'UMT: DPT eligibility (MDCAT or UMT admission test)', url: 'https://skt.umt.edu.pk/Programs/Undergraduate-Programs/Doctor-of-Physical-Therapy.aspx', checked_on: '2026-11-28' },
     kmu:      { title: 'Khyber Medical University IHS Swat: DPT eligibility and KMU-CAT', url: 'https://ihsswat.kmu.edu.pk/programs.php', checked_on: '2026-11-28' },
     duhs:     { title: 'DUHS: Admissions in Doctor of Physiotherapy (fee structure 2024-25)', url: 'https://www.duhs.edu.pk/dow-institute-of-physical-medicine-rehabilitation/doctor-of-physiotherapy/doctor-of-physiotherapy-admission/', checked_on: '2026-11-28' },
-    duhs_elig:{ title: 'DUHS: DPT eligibility criteria', url: 'https://www1.duhs.edu.pk/academic-program/doctor-of-physical-therapy-dpt', checked_on: '2026-11-28' },
+    duhs_elig:{ title: 'DUHS: Doctor of Physical Therapy admissions (eligibility)', url: 'https://www.duhs.edu.pk/dow-institute-of-physical-medicine-rehabilitation/doctor-of-physical-therapy/doctor-of-physiotherapy-admission/', checked_on: '2026-12-07' },
     altamash: { title: 'Altamash Institute (JSMU affiliated): DPT fee structure 2024-25', url: 'https://altamash.edu.pk/dpt/?p=115', checked_on: '2026-11-28' },
     fui:      { title: 'Foundation University Islamabad: DPT fee structure Fall 2025 to Spring 2026', url: 'https://fush.fui.edu.pk/index.php/fucp-fee-structure-policy-for-dpt', checked_on: '2026-11-28' },
     bahria:   { title: 'Bahria University: semester fee structure (DPT row)', url: 'https://bahria.edu.pk/content/Downloads/c644ab05-fc98-4858-a486-b65617daa0a9.pdf', checked_on: '2026-11-28' },
@@ -18,7 +18,7 @@ window.RAASTA = {
     tuf:      { title: 'The University of Faisalabad blog: DPT salary in Pakistan (a university\'s own estimate)', url: 'https://blog.tuf.edu.pk/?p=6519', checked_on: '2026-11-28' },
     ahpc:     { title: 'Dental News PK: June 30, 2026 deadline for allied health registration under the AHPC Act 2022', url: 'https://www.dentalnews.pk/29-Jan-2026/pakistan-mandatory-registration-allied-health-professionals', checked_on: '2026-11-28' },
     hec_nbs:  { title: 'HEC: Need-Based Scholarship eligibility', url: 'https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/Eligibility-Criteria.aspx', checked_on: '2026-11-28' },
-    honhaar:  { title: 'Punjab Government: CM Honhaar Scholarship Program', url: 'https://punjab.gov.pk/node/6433', checked_on: '2026-11-28' }
+    honhaar:  { title: 'Punjab Government: CM Honhaar Scholarship Program', url: 'https://punjab.gov.pk/node/6433', checked_on: '2026-12-07' }
   },
 
   careers: {

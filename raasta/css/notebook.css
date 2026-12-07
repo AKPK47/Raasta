@@ -681,6 +681,6 @@ h1[tabindex="-1"]:focus{outline:none}
   .reel-card .art{width:78px;height:78px}.reel-card b{font-size:16px}
   .hn-left{right:auto;left:-6px;top:-30px;rotate:-10deg;font-size:19px}.hn-left svg{display:none}
   .hero .guide{position:relative;margin-top:14px}
-  .hero .helpme{left:50%;right:auto;translate:-50% 0}.hero .helpme::before{left:calc(50% - 7px);right:auto}
+  .hero .helpme{left:50%;right:auto;margin-left:calc(min(300px,82vw) / -2)}.hero .helpme::before{left:calc(50% - 7px);right:auto}
 }
 @media(max-width:420px){.hero-badge{font-size:12.5px;padding:2px 12px}.cta{font-size:15px;padding:10px 20px}}

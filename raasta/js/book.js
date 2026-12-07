@@ -378,7 +378,7 @@ document.querySelectorAll('[data-reel]').forEach(reel => {
   };
   reel.addEventListener('mouseenter', () => held = true);
   reel.addEventListener('mouseleave', () => held = false);
-  reel.addEventListener('focusin', e => { held = true; const k = cards.indexOf(e.target.closest('.reel-card')); if (k > -1) { offset = reel.clientWidth / 2 - w / 2 - k * (w + gap); place(); } });
+  reel.addEventListener('focusin', e => { held = true; const k = cards.indexOf(e.target.closest('.reel-card')); if (k > -1) { offset = reel.clientWidth / 2 - w / 2 - (k - 1) * (w + gap); place(); } });
   reel.addEventListener('focusout', () => held = false);
   addEventListener('resize', () => { measure(); place(); });
   addEventListener('hashchange', () => setTimeout(() => { measure(); place(); }, 50));

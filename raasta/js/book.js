@@ -327,7 +327,7 @@ document.querySelectorAll('[data-carousel]').forEach(box => {
   const restart = () => { clearInterval(timer); timer = setInterval(tick, 3500); };
   box.querySelector('[data-prev]').addEventListener('click', () => go(i - 1, true));
   box.querySelector('[data-next]').addEventListener('click', () => go(i + 1, true));
-  const setPause = p => { userPaused = p; pauseBtn.textContent = p ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
+  const setPause = p => { userPaused = p; pauseBtn.textContent = ''; pauseBtn.classList.toggle('paused', p); pauseBtn.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
   pauseBtn.addEventListener('click', () => setPause(!userPaused));
   box.addEventListener('mouseenter', () => hover = true);
   box.addEventListener('mouseleave', () => hover = false);

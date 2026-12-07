@@ -655,14 +655,17 @@ h1[tabindex="-1"]:focus{outline:none}
 .hn-right svg{width:70px;height:110px;margin:4px 0 0 30px}
 .hero .ur{margin:6px 0 0}
 .hero .lead{max-width:600px;margin:6px auto 0}
-.hero-reel{position:relative;align-self:stretch;margin:22px calc(-1 * clamp(22px,5vw,76px)) 10px -40px;height:290px;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hero-reel{position:relative;align-self:stretch;margin:22px calc(-1 * clamp(22px,5vw,76px)) 10px -40px;height:290px;overflow:hidden}
+.hero-reel::before,.hero-reel::after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:20;pointer-events:none}
+.hero-reel::before{left:0;background:linear-gradient(90deg,var(--paper),transparent)}
+.hero-reel::after{right:0;background:linear-gradient(270deg,var(--paper),transparent)}
 .reel-track{position:absolute;inset:0;perspective:1100px}
 .reel-card{--w:168px;position:absolute;left:0;top:50%;width:var(--w);height:226px;margin-top:-113px;display:grid;grid-template-rows:1fr auto;gap:8px;padding:12px 12px 14px;
-  border-radius:22px;border:1.6px solid var(--ink);background:var(--grain),var(--c,#f7c5cf);color:var(--ink);text-decoration:none;will-change:transform;
+  border-radius:22px;border:1.6px solid var(--ink);background:var(--c,#f7c5cf);color:var(--ink);text-decoration:none;backface-visibility:hidden;
   box-shadow:0 14px 26px -18px #2c2a2699;transition:box-shadow .2s}
 .reel-card .win{display:grid;place-items:center;border-radius:14px;background:#fffdf8;border:1.6px solid var(--ink)}
 .reel-card .art{width:104px;height:104px}
+.reel-card .art *{animation:none!important}
 .reel-card b{font:400 19px/1.15 var(--hand);text-wrap:balance}
 .reel-card:hover,.reel-card:focus-visible{box-shadow:0 0 0 3px var(--sun),0 18px 30px -16px #2c2a26aa;outline:none}
 .hero-cta{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}
@@ -684,3 +687,5 @@ h1[tabindex="-1"]:focus{outline:none}
   .hero .helpme{left:50%;right:auto;margin-left:calc(min(300px,82vw) / -2)}.hero .helpme::before{left:calc(50% - 7px);right:auto}
 }
 @media(max-width:420px){.hero-badge{font-size:12.5px;padding:2px 12px}.cta{font-size:15px;padding:10px 20px}}
+/* off-screen icons stop animating (set by book.js) */
+.art.zz,.art.zz *{animation-play-state:paused!important}
